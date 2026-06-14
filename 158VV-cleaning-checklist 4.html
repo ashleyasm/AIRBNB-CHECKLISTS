@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>158 VV Cleaning Checklist</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f7f5f2;min-height:100vh;padding-bottom:60px}
+.header{background:#1a1a1a;color:#fff;padding:20px 16px 16px}
+.header .co{color:#aaa;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:2px}
+.header h1{font-size:20px;font-weight:700;margin-bottom:2px}
+.header .sub{color:#bbb;font-size:12px}
+.tabs{display:flex;background:#fff;border-bottom:2px solid #e5e1da;position:sticky;top:0;z-index:10}
+.tab{flex:1;padding:12px 0;border:none;background:none;cursor:pointer;font-weight:700;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#999;border-bottom:3px solid transparent;margin-bottom:-2px;font-family:inherit}
+.tab.active{color:#c47a1e;border-bottom-color:#c47a1e}
+.page{display:none;padding:14px 14px 0;max-width:640px;margin:0 auto}
+.page.active{display:block}
+.card{background:#fff;border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.card h2{font-size:14px;font-weight:700;color:#1a1a1a;margin-bottom:12px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field label{display:block;font-size:10px;font-weight:700;color:#888;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.field input{width:100%;border:1.5px solid #ddd;border-radius:8px;padding:8px 10px;font-size:14px;color:#1a1a1a;background:#faf8f5;font-family:inherit;outline:none}
+.field input:focus{border-color:#c47a1e;background:#fff}
+.prog-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.prog-label{font-weight:600;font-size:14px;color:#1a1a1a}
+.prog-pct{font-weight:700;font-size:14px;color:#c47a1e}
+.prog-track{background:#ece9e3;border-radius:99px;height:7px;overflow:hidden}
+.prog-fill{height:100%;width:0%;background:#c47a1e;border-radius:99px;transition:width .3s}
+.done-msg{margin-top:8px;color:#2e7d32;font-weight:600;font-size:13px;display:none}
+.arrival{background:#1a1a1a;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.arrival-head{padding:14px 16px 6px}
+.eyebrow{color:#f0a830;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:2px}
+.arrival-title{color:#fff;font-weight:700;font-size:15px}
+.a-item{display:flex;align-items:flex-start;gap:12px;padding:8px 16px;cursor:pointer}
+.a-cb{width:20px;height:20px;border-radius:5px;border:2px solid #555;background:transparent;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.a-cb.on{background:#f0a830;border-color:#f0a830}
+.a-text{font-size:13px;color:#ccc;line-height:1.5;flex:1}
+.a-text.on{color:#666;text-decoration:line-through}
+.sec{background:#fff;border-radius:12px;margin-bottom:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.sec-head{width:100%;background:none;border:none;padding:13px 16px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;font-family:inherit;text-align:left}
+.sec-left{display:flex;align-items:center;gap:9px}
+.sec-icon{font-size:18px}
+.sec-name{font-weight:600;font-size:14px;color:#1a1a1a}
+.sec-right{display:flex;align-items:center;gap:7px}
+.sec-cnt{font-size:11px;font-weight:700;color:#aaa}
+.sec-cnt.done{color:#2e7d32}
+.sec-arr{font-size:10px;color:#bbb;transition:transform .2s;display:inline-block}
+.sec-arr.up{transform:rotate(-90deg)}
+.sec-body{border-top:1px solid #f0ece6;display:block}
+.sec-body.hide{display:none}
+.c-item{display:flex;align-items:flex-start;gap:11px;padding:9px 16px;cursor:pointer}
+.c-item:active{background:#faf8f5}
+.c-item.warn{background:#fffbf0}
+.c-cb{width:20px;height:20px;border-radius:5px;border:2px solid #ccc;background:#fff;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.c-cb.warn{border-color:#f0a830}
+.c-cb.on{background:#c47a1e;border-color:#c47a1e}
+.c-text{font-size:13px;color:#333;line-height:1.5;flex:1}
+.c-text.on{color:#bbb;text-decoration:line-through}
+.c-text.warn{color:#7a4f00;font-weight:600}
+
+/* Inventory */
+.inv-intro p{color:#777;font-size:13px;margin-top:4px}
+.low-box{background:#fff5f5;border:1.5px solid #c0392b;border-radius:12px;padding:13px 16px;margin-bottom:12px;display:none}
+.low-box h3{color:#c0392b;font-size:13px;font-weight:700;margin-bottom:5px}
+.low-box p{color:#c0392b;font-size:13px;margin:2px 0}
+.inv-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.inv-row{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;border-bottom:1px solid #f0ece6}
+.inv-row:last-child{border-bottom:none}
+.inv-name{font-size:14px;color:#1a1a1a;font-weight:500}
+.inv-btns{display:flex;gap:7px}
+.i-btn{padding:5px 13px;border-radius:99px;border:1.5px solid #ddd;font-size:11px;font-weight:700;cursor:pointer;background:#fff;color:#aaa;font-family:inherit;transition:all .15s}
+.i-btn.ok.on{border-color:#2e7d32;background:#e8f5e9;color:#2e7d32}
+.i-btn.lo.on{border-color:#c0392b;background:#fdecea;color:#c0392b}
+.inv-note{text-align:center;color:#aaa;font-size:12px;margin-top:14px}
+
+/* Submit */
+.submit-wrap{margin-top:20px;margin-bottom:8px}
+.submit-btn{width:100%;padding:16px;background:#1a1a1a;color:#fff;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.02em}
+.submit-btn:active{background:#333}
+.submit-note{text-align:center;color:#aaa;font-size:12px;margin-top:8px}
+
+.reset-wrap{text-align:center;margin-top:12px}
+.reset-btn{background:none;border:1.5px solid #ccc;border-radius:99px;padding:9px 22px;font-size:13px;color:#888;cursor:pointer;font-family:inherit;font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="co">AAG Inc.</div>
+  <h1>158 VV — Cleaning Checklist</h1>
+  <div class="sub">Calgary, AB · 4 bed · 3.5 bath · Up to 10 guests</div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" id="tab-cl" onclick="showTab('cl')">Checklist</button>
+  <button class="tab" id="tab-inv" onclick="showTab('inv')">Inventory</button>
+</div>
+
+<div class="page active" id="page-cl">
+
+  <div class="card">
+    <h2>🧹 Cleaner Sign-In</h2>
+    <div class="fields">
+      <div class="field"><label>Cleaner Name</label><input type="text" id="f-name" placeholder="Your name"></div>
+      <div class="field"><label>Date</label><input type="date" id="f-date"></div>
+      <div class="field"><label>Time In</label><input type="time" id="f-in"></div>
+      <div class="field"><label>Time Out</label><input type="time" id="f-out"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="prog-row">
+      <span class="prog-label" id="p-label">0 / 0 complete</span>
+      <span class="prog-pct" id="p-pct">0%</span>
+    </div>
+    <div class="prog-track"><div class="prog-fill" id="p-fill"></div></div>
+    <div class="done-msg" id="done-msg">🎉 All done! 158 VV is ready for the next guest.</div>
+  </div>
+
+  <div class="arrival">
+    <div class="arrival-head">
+      <div class="eyebrow">⚡ Do First</div>
+      <div class="arrival-title">On Arrival</div>
+    </div>
+    <div id="arrival-list"></div>
+  </div>
+
+  <div id="sections-list"></div>
+
+  <div class="submit-wrap">
+    <button class="submit-btn" onclick="submitChecklist()">📧 Submit Completed Checklist</button>
+    <p class="submit-note">Opens email to Ashley@ashleyadamsgroup.com with your full report</p>
+  </div>
+
+  <div class="reset-wrap">
+    <button class="reset-btn" onclick="resetAll()">Reset everything</button>
+  </div>
+</div>
+
+<div class="page" id="page-inv">
+  <div class="card inv-intro">
+    <h2>Supply Check</h2>
+    <p>Mark anything getting low so it can be restocked.</p>
+  </div>
+  <div class="low-box" id="low-box"><h3>⚠️ Needs Restocking</h3><div id="low-list"></div></div>
+  <div class="inv-card" id="inv-rows"></div>
+  <p class="inv-note">This will be included automatically when you submit the checklist.</p>
+</div>
+
+<script>
+var arrival = [
+  "Plug in vacuum cleaner to charge",
+  "Strip all beds immediately (see linen bag instructions below)",
+  "King bed (Bedroom 1): 1 fitted sheet, 1 flat sheet, 2 pillowcases — DO NOT include pillowcases that match the duvet. Place in King linen bag.",
+  "Queen beds (Bedrooms 2 & 4): 2 fitted sheets, 2 flat sheets, 4 pillowcases total — DO NOT include pillowcases that match the duvets. Place in Queen linen bag.",
+  "Twin beds (Bedroom 3): 2 fitted sheets, 2 flat sheets, 4 pillowcases — DO NOT include pillowcases that match the duvets. Place in Twin linen bag.",
+  "Bring all linen bags to the front door or laundry area — these will be picked up and washed off-site",
+  "🧺 Start laundry immediately — ONLY items washed on site: duvet covers, bath mats, towels and/or facecloths. Split into smaller loads so everything washes and dries quickly. ~3 loads total (e.g. Load 1: towels & bath mats, Load 2: more towels, Load 3: duvet covers & matching pillowcases). Speed Wash, highest temperature.",
+  "Move each load to the dryer as soon as it finishes — laundry runs in the background while you clean.",
+  "🪟 Open all windows to let fresh air through — weather permitting"
+];
+
+var sections = [
+  {id:"laundry", icon:"🫧", title:"Laundry — Start First", items:["⏱ Laundry takes the most time — start it first and keep it cycling as you complete other tasks. Move each load to the dryer as soon as it finishes and start the next wash immediately.",
+    "📦 Leave bagged sheet sets (King, Queen, Twin) at front door or laundry area — will be collected for off-site washing",
+    "Wash all used TOWELS and BATH MATS — Speed Wash, highest temperature",
+    "Wash all DUVET COVERS — Speed Wash, highest temperature",
+    "Wash all PILLOWCASES THAT MATCH THE DUVETS — Speed Wash, highest temperature",
+    "Clean dryer lint trap",
+    "✅ Use the fresh laundered sheet sets already on site from last changeover to make the beds",
+    "Fold and return towels, duvet covers, and duvet pillowcases to correct rooms"
+  ]},
+  {id:"kitchen", icon:"🍳", title:"Chef's Kitchen", items:[
+    "Check dishwasher — confirm all dishes inside are clean before putting away",
+    "Empty dishwasher and put all dishes away",
+    "Clean and disinfect countertops",
+    "Wipe down all appliances (exterior)",
+    "Clean inside microwave",
+    "Clean stovetop and oven",
+    "Wipe down range hood and filter",
+    "Clean inside and outside of fridge",
+    "Clean sink and faucet",
+    "Wipe down cabinet fronts",
+    "Mop kitchen floor",
+    "Take out kitchen garbage and recycling",
+    "Restock dish soap, sponge, paper towels"
+  ]},
+  {id:"living", icon:"🛋️", title:"Living Rooms (x2) & Bonus Room", items:[
+    "Fluff and straighten all couch cushions",
+    "Vacuum sofas and couches",
+    "Dust all surfaces and shelves",
+    "Clean TV screens with microfiber cloth",
+    "Dust TV stands and entertainment units",
+    "Vacuum all rugs and carpets",
+    "Sweep/mop hard floors",
+    "Wipe down coffee tables and side tables",
+    "Check for any items left behind by guests",
+    "Straighten throw blankets and pillows"
+  ]},
+  {id:"entry", icon:"🚪", title:"Entry & Common Areas", items:[
+    "Wipe down front door (inside & out)",
+    "Sweep/vacuum entryway",
+    "Clean coat hooks and storage area",
+    "Dust stair railings and bannisters",
+    "Wipe light switches and door handles throughout",
+    "Empty all trash cans and replace liners"
+  ]},
+  {id:"bed1", icon:"👑", title:"Bedroom 1 – King (Ensuite)", items:[
+    "Make bed with fresh king fitted sheet, flat sheet, and 2 pillowcases",
+    "Place duvet with matching duvet pillowcases",
+    "Dust headboard, nightstands, and dresser",
+    "Wipe mirrors",
+    "Check closet and drawers are clear",
+    "Clean ensuite bathroom (see Bathrooms section)"
+  ]},
+  {id:"bed2", icon:"🛏️", title:"Bedroom 2 – Queen", items:[
+    "Make bed with fresh queen fitted sheet, flat sheet, and 2 pillowcases",
+    "Place duvet with matching duvet pillowcases",
+    "Dust headboard, nightstands, and dresser",
+    "Wipe mirrors",
+    "Check closet and drawers are clear",
+    "Vacuum/mop floor"
+  ]},
+  {id:"bed3", icon:"🛏️", title:"Bedroom 3 – Twin Beds", items:[
+    "Make both twin beds with fresh fitted sheets, flat sheets, and 2 pillowcases each",
+    "Place duvets with matching duvet pillowcases",
+    "Dust headboards and surfaces",
+    "Wipe mirrors",
+    "Check closet and drawers are clear",
+    "Vacuum/mop floor"
+  ]},
+  {id:"bed4", icon:"🛏️", title:"Bedroom 4 – Queen", items:[
+    "Make bed with fresh queen fitted sheet, flat sheet, and 2 pillowcases",
+    "Place duvet with matching duvet pillowcases",
+    "Dust headboard, nightstands, and dresser",
+    "Wipe mirrors",
+    "Check closet and drawers are clear",
+    "Vacuum/mop floor"
+  ]},
+  {id:"bath", icon:"🚿", title:"Bathrooms (x3.5)", items:[
+    "Scrub and disinfect all toilets (bowl, seat, base, tank)",
+    "Clean and disinfect all sinks and faucets",
+    "Scrub showers and/or bathtubs",
+    "Clean shower doors or curtains",
+    "Wipe down all mirrors",
+    "Restock toilet paper (2+ rolls per bathroom)",
+    "Restock hand soap, shampoo, conditioner, body wash",
+    "Place a hand towel at each bathroom sink — fold or roll neatly beside the sink",
+    "Replace used bath towels with fresh ones",
+    "Empty trash bins and replace liners",
+    "Sweep and mop all bathroom floors",
+    "Wipe down light fixtures and switches",
+    "Check for hair in drains and clear if needed"
+  ]},
+  {id:"base", icon:"⬇️", title:"Basement – Flex Space", items:[
+    "Vacuum/sweep basement floor",
+    "Dust all surfaces",
+    "Check flex space is tidy and clear",
+    "Check for any items left by guests"
+  ]},
+  {id:"outdoor", icon:"🌿", title:"Backyard & Exterior", items:[
+    "Tidy and clear backyard of any garbage or items",
+    "Wipe down outdoor furniture",
+    "Check patio umbrella is down and closed",
+    "Check umbrella base is filled with water — keeps it weighted so it doesn't blow away",
+    "Check garage is empty and tidy",
+    "Sweep front entrance/steps",
+    "Take out all garbage and recycling to curb/bins"
+  ]},
+  {id:"final", icon:"✅", title:"Before You Leave", items:[
+    "⚠️ Vacuum ALL carpeted areas last — do not walk on them after vacuuming",
+    "Set AC to COOL at 19°C",
+    "Close and lock ALL windows",
+    "Check all lights are off",
+    "Ensure all keys/lockboxes are reset",
+    "Lock the front door",
+    "Confirm grazing box / fridge stocking supplies are replenished if offered",
+    "📸 Take photos of every room and send in a group text to 403-830-8350 and +1 (780) 499-0387",
+    "Double-check nothing left behind by guests"
+  ]}
+];
+
+var inventory = [
+  {id:"tp", label:"Toilet paper"},
+  {id:"pt", label:"Paper towels"},
+  {id:"bw", label:"Body wash"},
+  {id:"sh", label:"Shampoo"},
+  {id:"co", label:"Conditioner"},
+  {id:"cs", label:"Cleaning supplies (sprays, cloths, etc.)"}
+];
+
+var checked = {};
+var invState = {};
+inventory.forEach(function(x){ invState[x.id] = "ok"; });
+
+function showTab(t) {
+  document.getElementById("page-cl").className = "page" + (t==="cl" ? " active" : "");
+  document.getElementById("page-inv").className = "page" + (t==="inv" ? " active" : "");
+  document.getElementById("tab-cl").className = "tab" + (t==="cl" ? " active" : "");
+  document.getElementById("tab-inv").className = "tab" + (t==="inv" ? " active" : "");
+}
+
+function totalKeys() {
+  var keys = arrival.map(function(_,i){ return "a"+i; });
+  sections.forEach(function(s){ s.items.forEach(function(_,i){ keys.push(s.id+i); }); });
+  return keys;
+}
+
+function updateProgress() {
+  var keys = totalKeys();
+  var done = keys.filter(function(k){ return checked[k]; }).length;
+  var total = keys.length;
+  var pct = total ? Math.round(done/total*100) : 0;
+  document.getElementById("p-label").textContent = done + " / " + total + " complete";
+  document.getElementById("p-pct").textContent = pct + "%";
+  document.getElementById("p-fill").style.width = pct + "%";
+  document.getElementById("p-fill").style.background = pct===100 ? "#4caf50" : "#c47a1e";
+  document.getElementById("p-pct").style.color = pct===100 ? "#2e7d32" : "#c47a1e";
+  document.getElementById("done-msg").style.display = pct===100 ? "block" : "none";
+}
+
+function tickArrival(i) {
+  var k = "a"+i;
+  checked[k] = !checked[k];
+  document.getElementById("acb"+i).className = "a-cb" + (checked[k] ? " on" : "");
+  document.getElementById("atx"+i).className = "a-text" + (checked[k] ? " on" : "");
+  updateProgress();
+}
+
+function tickItem(sid, i) {
+  var k = sid+i;
+  checked[k] = !checked[k];
+  var cb = document.getElementById("cb"+sid+i);
+  var tx = document.getElementById("tx"+sid+i);
+  var isWarn = tx.className.indexOf("warn") > -1;
+  cb.className = "c-cb" + (isWarn && !checked[k] ? " warn" : "") + (checked[k] ? " on" : "");
+  tx.className = "c-text" + (isWarn && !checked[k] ? " warn" : "") + (checked[k] ? " on" : "");
+  updateProgress();
+  updateSecCount(sid);
+}
+
+function updateSecCount(sid) {
+  var sec = sections.filter(function(s){ return s.id===sid; })[0];
+  if(!sec) return;
+  var done = sec.items.filter(function(_,i){ return checked[sid+i]; }).length;
+  var el = document.getElementById("cnt"+sid);
+  if(el){ el.textContent = done===sec.items.length ? "✓" : done+"/"+sec.items.length; el.className = "sec-cnt"+(done===sec.items.length?" done":""); }
+}
+
+function toggleSec(sid) {
+  var body = document.getElementById("body"+sid);
+  var arr = document.getElementById("arr"+sid);
+  var hidden = body.className.indexOf("hide") > -1;
+  body.className = "sec-body" + (hidden ? "" : " hide");
+  arr.className = "sec-arr" + (hidden ? "" : " up");
+}
+
+function setInv(id, val) {
+  invState[id] = val;
+  document.getElementById("ok"+id).className = "i-btn ok" + (val==="ok" ? " on" : "");
+  document.getElementById("lo"+id).className = "i-btn lo" + (val==="lo" ? " on" : "");
+  updateLow();
+}
+
+function updateLow() {
+  var low = inventory.filter(function(x){ return invState[x.id]==="lo"; });
+  document.getElementById("low-box").style.display = low.length ? "block" : "none";
+  document.getElementById("low-list").innerHTML = low.map(function(x){ return "<p>• "+x.label+"</p>"; }).join("");
+  document.getElementById("tab-inv").textContent = low.length ? "Inventory ("+low.length+" low)" : "Inventory";
+}
+
+function submitChecklist() {
+  var name = document.getElementById("f-name").value || "Not provided";
+  var date = document.getElementById("f-date").value || "Not provided";
+  var timeIn = document.getElementById("f-in").value || "Not provided";
+  var timeOut = document.getElementById("f-out").value || "Not provided";
+
+  var keys = totalKeys();
+  var done = keys.filter(function(k){ return checked[k]; }).length;
+  var total = keys.length;
+  var pct = Math.round(done/total*100);
+
+  var body = "158 VV CLEANING REPORT\n";
+  body += "========================\n\n";
+  body += "Cleaner: " + name + "\n";
+  body += "Date: " + date + "\n";
+  body += "Time In: " + timeIn + "\n";
+  body += "Time Out: " + timeOut + "\n";
+  body += "Completion: " + done + "/" + total + " items (" + pct + "%)\n\n";
+
+  body += "ON ARRIVAL TASKS\n----------------\n";
+  arrival.forEach(function(step, i){
+    body += (checked["a"+i] ? "✓" : "✗") + " " + step + "\n";
+  });
+
+  body += "\nSECTION CHECKLIST\n-----------------\n";
+  sections.forEach(function(sec){
+    body += "\n" + sec.icon + " " + sec.title.toUpperCase() + "\n";
+    sec.items.forEach(function(item, i){
+      body += (checked[sec.id+i] ? "✓" : "✗") + " " + item + "\n";
+    });
+  });
+
+  var low = inventory.filter(function(x){ return invState[x.id]==="lo"; });
+  body += "\nINVENTORY\n---------\n";
+  inventory.forEach(function(x){
+    body += (invState[x.id]==="lo" ? "⚠ LOW" : "✓ OK") + " — " + x.label + "\n";
+  });
+  if(low.length > 0){
+    body += "\nITEMS NEEDING RESTOCK: " + low.map(function(x){ return x.label; }).join(", ") + "\n";
+  }
+
+  body += "\n------------------------\nSubmitted via 158 VV Cleaning Checklist App | AAG Inc.";
+
+  window.location.href = mailto;
+}
+
+function resetAll() {
+  if(!confirm("Reset the entire checklist?")) return;
+  checked = {};
+  document.querySelectorAll(".a-cb").forEach(function(e){ e.className="a-cb"; });
+  document.querySelectorAll(".a-text").forEach(function(e){ e.className="a-text"; });
+  document.querySelectorAll(".c-cb").forEach(function(e){ e.className=e.className.replace(" on",""); });
+  document.querySelectorAll(".c-text").forEach(function(e){ e.className=e.className.replace(" on",""); });
+  inventory.forEach(function(x){ invState[x.id]="ok"; setInv(x.id,"ok"); });
+  sections.forEach(function(s){ updateSecCount(s.id); });
+  ["f-name","f-date","f-in","f-out"].forEach(function(id){ document.getElementById(id).value=""; });
+  document.getElementById("f-date").value = new Date().toISOString().split("T")[0];
+  updateProgress();
+}
+
+// Build arrival
+var aList = document.getElementById("arrival-list");
+arrival.forEach(function(step, i){
+  var d = document.createElement("div");
+  d.className = "a-item";
+  d.setAttribute("onclick","tickArrival("+i+")");
+  d.innerHTML = '<div class="a-cb" id="acb'+i+'"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#1a1a1a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div><span class="a-text" id="atx'+i+'">'+step+'</span>';
+  aList.appendChild(d);
+});
+
+// Build sections
+var sList = document.getElementById("sections-list");
+sections.forEach(function(sec){
+  var card = document.createElement("div");
+  card.className = "sec";
+  var head = '<button class="sec-head" onclick="toggleSec(\''+sec.id+'\')">';
+  head += '<span class="sec-left"><span class="sec-icon">'+sec.icon+'</span><span class="sec-name">'+sec.title+'</span></span>';
+  head += '<span class="sec-right"><span class="sec-cnt" id="cnt'+sec.id+'">0/'+sec.items.length+'</span><span class="sec-arr" id="arr'+sec.id+'">▼</span></span>';
+  head += '</button>';
+  var body = '<div class="sec-body" id="body'+sec.id+'">';
+  sec.items.forEach(function(item, i){
+    var isWarn = item.indexOf("⚠️")===0;
+    body += '<div class="c-item'+(isWarn?" warn":"")+'" onclick="tickItem(\''+sec.id+'\','+i+')">';
+    body += '<div class="c-cb'+(isWarn?" warn":"")+'" id="cb'+sec.id+i+'"><svg width="12" height="10" viewBox="0 0 12 10" fill="none"><path d="M1 5l3.5 3.5L11 1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
+    body += '<span class="c-text'+(isWarn?" warn":"")+'" id="tx'+sec.id+i+'">'+item+'</span>';
+    body += '</div>';
+  });
+  body += '</div>';
+  card.innerHTML = head + body;
+  sList.appendChild(card);
+});
+
+// Build inventory
+var iRows = document.getElementById("inv-rows");
+inventory.forEach(function(item){
+  var row = document.createElement("div");
+  row.className = "inv-row";
+  row.innerHTML = '<span class="inv-name">'+item.label+'</span><div class="inv-btns"><button class="i-btn ok on" id="ok'+item.id+'" onclick="setInv(\''+item.id+'\',\'ok\')">✓ OK</button><button class="i-btn lo" id="lo'+item.id+'" onclick="setInv(\''+item.id+'\',\'lo\')">⚠ Low</button></div>';
+  iRows.appendChild(row);
+});
+
+document.getElementById("f-date").value = new Date().toISOString().split("T")[0];
+updateProgress();
+</script>
+</body>
+</html>
